@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petinos — iPad de table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --petinos-red: #C8202C;
+    --petinos-red-dark: #9B1820;
+    --petinos-yellow: #F5C518;
+    --petinos-cream: #FBF6EC;
+    --petinos-cream-dark: #F1E9D6;
+    --petinos-black: #1A1A1A;
+    --petinos-gray: #6B6B6B;
+    --petinos-border: #E5DDC8;
+    --petinos-success: #2D7A4A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #2a2a2a;
+    color: var(--petinos-black);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ipad-frame {
+    width: 1194px;
+    height: 834px;
+    max-width: calc(100vw - 40px);
+    max-height: calc(100vh - 40px);
+    background: var(--petinos-cream);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 0 0 12px #1a1a1a, 0 0 0 14px #333, 0 30px 80px rgba(0,0,0,0.5);
+    position: relative;
+    display: grid;
+    grid-template-columns: 250px 1fr 380px;
+    grid-template-rows: 72px 1fr;
+  }
+  .ipad-frame::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 7px;
+    transform: translateY(-50%);
+    width: 7px; height: 7px;
+    background: #1a1a1a;
+    border: 1px solid #444;
+    border-radius: 50%;
+    z-index: 1000;
+  }
+  /* HEADER */
+  .ipad-header {
+    grid-column: 1 / -1;
+    background: var(--petinos-black);
+    color: white;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .header-logo {
+    width: 46px; height: 46px;
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .header-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .header-title { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+  .header-sub { font-size: 11px; opacity: 0.7; margin-top: 1px; }
+  .table-badge {
+    background: var(--petinos-red);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(200,32,44,0.3);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .table-badge .tn { font-family: 'Fraunces', serif; font-size: 22px; }
+  .header-right { display: flex; gap: 10px; align-items: center; }
+  .call-server-btn {
+    background: var(--petinos-yellow);
+    color: var(--petinos-black);
+    border: none;
+    padding: 11px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    display: flex; align-items: center; gap: 8px;
+    letter-spacing: -0.01em;
+    box-shadow: 0 2px 8px rgba(245,197,24,0.4);
+    transition: all 0.2s;
+    animation: pulse-yellow 2.5s infinite;
+  }
+  .call-server-btn:hover { transform: translateY(-1px); }
+  @keyframes pulse-yellow {
+    0%, 100% { box-shadow: 0 2px 8px rgba(245,197,24,0.4); }
+    50% { box-shadow: 0 4px 18px rgba(245,197,24,0.7); }
+  }
+  .header-icon-btn {
+    width: 42px; height: 42px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600;
+    transition: background 0.2s;
+  }
+  .header-icon-btn:hover { background: rgba(255,255,255,0.2); }
+  /* SIDEBAR */
+  .ipad-sidebar {
+    background: white;
+    border-right: 1px solid var(--petinos-border);
+    overflow-y: auto;
+    padding: 14px 10px;
+  }
+  .sidebar-section-title {
+    font-size: 10px; color: var(--petinos-gray);
+    text-transform: uppercase; letter-spacing: 1.2px;
+    font-weight: 600; padding: 8px 12px; margin-top: 6px;
+  }
+  .cat-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 14px; border-radius: 10px;
+    cursor: pointer; font-size: 13px; font-weight: 500;
+    letter-spacing: -0.01em; color: var(--petinos-black);
+    margin-bottom: 2px; transition: all 0.15s;
+  }
+  .cat-item:hover { background: var(--petinos-cream); }
+  .cat-item.active { background: var(--petinos-red); color: white; font-weight: 600; }
+  .cat-item .count { margin-left: auto; font-size: 11px; color: var(--petinos-gray); }
+  .cat-item.active .count { color: rgba(255,255,255,0.85); }
+  /* MAIN */
+  .ipad-main { overflow-y: auto; padding: 20px 24px; }
+  .section-banner {
+    background: white; border-radius: 16px; overflow: hidden;
+    margin-bottom: 20px; border: 1px solid var(--petinos-border);
+    display: flex; height: 110px;
+  }
+  .section-banner-img { width: 180px; background-size: cover; background-position: center; background-color: var(--petinos-cream-dark); }
+  .section-banner-content { padding: 18px 24px; display: flex; flex-direction: column; justify-content: center; flex: 1; }
+  .section-banner-title { font-family: 'Fraunces', serif; font-size: 25px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; margin-bottom: 6px; }
+  .section-banner-sub { font-size: 12px; color: var(--petinos-gray); line-height: 1.4; }
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .menu-card {
+    background: white; border-radius: 14px; padding: 16px;
+    border: 1.5px solid var(--petinos-border); cursor: pointer;
+    transition: all 0.2s; position: relative;
+  }
+  .menu-card:hover { border-color: var(--petinos-red); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.06); }
+  .menu-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; gap: 10px; }
+  .menu-card-name { font-weight: 600; font-size: 15px; letter-spacing: -0.015em; line-height: 1.25; }
+  .menu-card-price { font-weight: 600; color: var(--petinos-red); font-size: 15px; white-space: nowrap; }
+  .menu-card-desc { font-size: 12px; color: var(--petinos-gray); line-height: 1.45; margin-bottom: 10px; padding-right: 30px; }
+  .menu-card-tags { display: flex; gap: 6px; }
+  .tag { font-size: 9px; padding: 3px 7px; border-radius: 5px; font-weight: 700; letter-spacing: 0.4px; }
+  .tag-popular { background: #FFF5F5; color: var(--petinos-red); }
+  .tag-new { background: #FFFBEB; color: #A66800; }
+  .add-icon {
+    position: absolute; bottom: 14px; right: 14px;
+    width: 34px; height: 34px; background: var(--petinos-red);
+    color: white; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; padding-bottom: 2px;
+    box-shadow: 0 2px 6px rgba(200,32,44,0.3);
+  }
+  /* CART */
+  .ipad-cart { background: white; border-left: 1px solid var(--petinos-border); display: flex; flex-direction: column; }
+  .cart-header { padding: 18px 22px 14px; border-bottom: 1px solid var(--petinos-border); display: flex; justify-content: space-between; align-items: center; }
+  .cart-title { font-family: 'Fraunces', serif; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
+  .cart-clear { font-size: 12px; color: var(--petinos-gray); cursor: pointer; background: none; border: none; text-decoration: underline; }
+  .cart-items { flex: 1; overflow-y: auto; padding: 14px 18px; }
+  .cart-line { padding: 12px 0; border-bottom: 1px solid var(--petinos-border); }
+  .cart-line:last-child { border-bottom: none; }
+  .cart-line-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 4px; }
+  .cart-line-name { font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em; line-height: 1.3; flex: 1; }
+  .cart-line-price { font-weight: 600; color: var(--petinos-red); font-size: 13.5px; white-space: nowrap; }
+  .cart-line-options { font-size: 11px; color: var(--petinos-gray); line-height: 1.5; margin-bottom: 6px; }
+  .cart-line-controls { display: flex; align-items: center; gap: 8px; }
+  .qty-mini { display: flex; align-items: center; background: var(--petinos-cream); border-radius: 6px; padding: 2px; }
+  .qty-mini button { background: white; border: none; width: 24px; height: 24px; border-radius: 4px; cursor: pointer; font-weight: 700; color: var(--petinos-red); font-size: 14px; }
+  .qty-mini span { padding: 0 10px; font-weight: 600; font-size: 12px; }
+  .remove-btn { background: none; border: none; color: var(--petinos-gray); cursor: pointer; font-size: 11px; text-decoration: underline; margin-left: auto; }
+  .remove-btn:hover { color: var(--petinos-red); }
+  .cart-footer { padding: 16px 18px 18px; border-top: 1px solid var(--petinos-border); background: var(--petinos-cream); }
+  .cart-sum-line { display: flex; justify-content: space-between; padding: 3px 0; font-size: 12.5px; color: var(--petinos-gray); }
+  .cart-sum-line.total { font-size: 17px; font-weight: 700; color: var(--petinos-black); border-top: 1px solid var(--petinos-border); padding-top: 10px; margin-top: 6px; }
+  .cart-sum-line.total span:last-child { color: var(--petinos-red); }
+  .submit-btn {
+    width: 100%; background: var(--petinos-red); color: white; border: none;
+    padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700;
+    font-family: 'Inter', sans-serif; cursor: pointer; margin-top: 12px;
+    box-shadow: 0 4px 12px rgba(200,32,44,0.25); transition: all 0.2s;
+  }
+  .submit-btn:hover { background: var(--petinos-red-dark); transform: translateY(-1px); }
+  /* MODALS */
+  .overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 1000; border-radius: 30px; }
+  .overlay.active { display: flex; }
+  /* MODAL APPELER SERVEUR */
+  .server-modal { background: white; border-radius: 24px; padding: 36px; width: 540px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3); animation: modalIn 0.3s ease; }
+  @keyframes modalIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .server-icon { width: 76px; height: 76px; background: var(--petinos-yellow); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; animation: ping 2s infinite; }
+  @keyframes ping { 0%,100% { box-shadow: 0 0 0 0 rgba(245,197,24,0.6); } 50% { box-shadow: 0 0 0 18px rgba(245,197,24,0); } }
+  .server-title { font-family: 'Fraunces', serif; font-size: 27px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .server-text { color: var(--petinos-gray); font-size: 14px; line-height: 1.5; margin-bottom: 22px; }
+  .reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .reason { background: var(--petinos-cream); border: 1.5px solid var(--petinos-border); border-radius: 14px; padding: 18px 14px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .reason:hover, .reason.selected { border-color: var(--petinos-red); background: #FFF8F8; }
+  .reason svg { color: var(--petinos-red); margin-bottom: 2px; }
+  .reason-title { font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--petinos-black); }
+  .reason.selected .reason-title { color: var(--petinos-red); }
+  .reason-sub { font-size: 11.5px; color: var(--petinos-gray); line-height: 1.3; }
+  .modal-actions { display: flex; gap: 10px; }
+  .btn-cancel { flex: 1; background: transparent; border: 1.5px solid var(--petinos-border); color: var(--petinos-gray); padding: 14px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
+  .btn-confirm { flex: 2; background: var(--petinos-red); border: none; color: white; padding: 14px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; box-shadow: 0 4px 12px rgba(200,32,44,0.25); }
+  /* TOAST */
+  .toast { position: absolute; top: 88px; left: 50%; transform: translateX(-50%); background: var(--petinos-success); color: white; padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(45,122,74,0.3); z-index: 2000; display: flex; align-items: center; gap: 10px; animation: slideDown 0.4s ease; }
+  @keyframes slideDown { from { transform: translateX(-50%) translateY(-20px); opacity: 0; } to { transform: translateX(-50%) translateY(0); opacity: 1; } }
+  .toast.hidden { display: none; }
+  /* MODAL PLAT (personnalisation) */
+  .dish-modal { background: white; border-radius: 24px; width: 620px; max-height: 88%; overflow: hidden; display: flex; flex-direction: column; animation: modalIn 0.3s ease; }
+  .dish-modal-top { padding: 16px 24px; border-bottom: 1px solid var(--petinos-border); display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .dish-modal-back { width: 38px; height: 38px; border-radius: 50%; background: var(--petinos-cream-dark); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .dish-modal-back:hover { background: var(--petinos-red); color: white; }
+  .dish-modal-toptitle { font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+  .dish-modal-body { overflow-y: auto; padding: 24px; flex: 1; }
+  .dish-title { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .dish-price { color: var(--petinos-red); font-weight: 600; font-size: 19px; margin-bottom: 8px; }
+  .dish-desc { font-size: 13.5px; color: var(--petinos-gray); margin-bottom: 20px; line-height: 1.5; }
+  .opt-group { margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--petinos-border); }
+  .opt-group:last-child { border-bottom: none; }
+  .opt-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .opt-title { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+  .opt-req { font-size: 10px; background: var(--petinos-red); color: white; padding: 3px 9px; border-radius: 10px; font-weight: 600; text-transform: uppercase; }
+  .opt-opt { font-size: 12px; color: var(--petinos-gray); }
+  .radio-opt { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--petinos-cream); border-radius: 10px; margin-bottom: 6px; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; }
+  .radio-opt.selected { border-color: var(--petinos-red); background: #FFF5F5; }
+  .radio-label { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+  .radio-circle { width: 22px; height: 22px; border: 2px solid #ccc; border-radius: 50%; flex-shrink: 0; position: relative; }
+  .radio-opt.selected .radio-circle { border-color: var(--petinos-red); }
+  .radio-opt.selected .radio-circle::after { content: ''; position: absolute; inset: 3px; background: var(--petinos-red); border-radius: 50%; }
+  .opt-price { font-size: 13px; color: var(--petinos-red); font-weight: 700; }
+  .opt-tag { background: var(--petinos-cream-dark); color: var(--petinos-gray); font-size: 9.5px; padding: 2px 6px; border-radius: 4px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; margin-left: 6px; }
+  /* Ingrédients */
+  .ing-row { padding: 12px 0; border-bottom: 1px solid var(--petinos-border); }
+  .ing-row:last-of-type { border-bottom: none; }
+  .ing-name { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .ing-controls { display: grid; grid-template-columns: 1fr 1fr 1.3fr 1fr; gap: 6px; }
+  .ing-btn { background: white; border: 1.5px solid var(--petinos-border); color: var(--petinos-black); padding: 9px 4px; border-radius: 8px; font-size: 12px; font-weight: 500; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s; }
+  .ing-btn:hover { border-color: var(--petinos-red); color: var(--petinos-red); }
+  .ing-btn.active { background: var(--petinos-red); border-color: var(--petinos-red); color: white; font-weight: 600; }
+  .ing-btn.remove { color: var(--petinos-gray); }
+  .ing-btn.removed { background: #FFF5F5; border-color: var(--petinos-red); color: var(--petinos-red); font-weight: 600; text-decoration: line-through; }
+  /* Egg counter */
+  .egg-row { background: white; border: 1.5px solid var(--petinos-border); border-radius: 12px; padding: 14px; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s; }
+  .egg-row.active { border-color: var(--petinos-red); background: #FFF8F8; }
+  .egg-name { font-weight: 600; font-size: 14px; }
+  .egg-sub { font-size: 12px; color: var(--petinos-gray); }
+  .egg-controls { display: flex; align-items: center; border: 1.5px solid var(--petinos-red); border-radius: 10px; padding: 2px; }
+  .egg-btn { background: transparent; border: none; width: 34px; height: 34px; border-radius: 7px; cursor: pointer; font-size: 19px; font-weight: 700; color: var(--petinos-red); }
+  .egg-btn:hover:not(.dis) { background: #FFF5F5; }
+  .egg-btn.dis { opacity: 0.3; cursor: not-allowed; }
+  .egg-count { padding: 0 16px; font-weight: 700; font-size: 16px; color: var(--petinos-red); min-width: 32px; text-align: center; }
+  /* Extra rows */
+  .extra-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: white; border: 1.5px solid var(--petinos-border); border-radius: 12px; margin-bottom: 8px; transition: all 0.2s; }
+  .extra-row:hover { border-color: var(--petinos-red); }
+  .extra-row.selected { background: #FFF8F8; border-color: var(--petinos-red); }
+  .extra-name { font-weight: 600; font-size: 14px; margin-bottom: 1px; }
+  .extra-sub { font-size: 11.5px; color: var(--petinos-gray); }
+  .extra-controls { display: flex; align-items: center; gap: 12px; }
+  .extra-price { font-weight: 600; color: var(--petinos-red); font-size: 13.5px; white-space: nowrap; }
+  .extra-add { width: 32px; height: 32px; border-radius: 50%; background: var(--petinos-red); color: white; border: none; font-size: 19px; font-weight: 700; cursor: pointer; padding-bottom: 2px; }
+  .extra-add:hover { background: var(--petinos-red-dark); }
+  .extra-qty { display: flex; align-items: center; border: 1px solid var(--petinos-red); border-radius: 8px; padding: 2px; }
+  .extra-qty button { background: transparent; border: none; width: 28px; height: 28px; cursor: pointer; font-weight: 700; color: var(--petinos-red); font-size: 15px; }
+  .extra-qty span { padding: 0 10px; font-weight: 700; font-size: 14px; color: var(--petinos-red); }
+  /* Sauces */
+  .sauce-row { background: white; border: 1.5px solid var(--petinos-border); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; transition: all 0.2s; }
+  .sauce-row.selected { background: #FFF8F8; border-color: var(--petinos-red); }
+  .sauce-row.premium { border-color: var(--petinos-yellow); background: linear-gradient(135deg, #FFFEF8, #FFFBE8); }
+  .sauce-row.sans { background: #FFF5F5; border-color: var(--petinos-red); border-style: dashed; }
+  .sauce-name { font-weight: 600; font-size: 14px; margin-bottom: 1px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .premium-tag { background: var(--petinos-yellow); color: var(--petinos-black); font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: 700; letter-spacing: 0.4px; }
+  .sauce-sub { font-size: 11.5px; color: var(--petinos-gray); }
+  .sauce-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .sauce-price { font-weight: 600; color: var(--petinos-red); font-size: 13px; margin-right: 4px; white-space: nowrap; }
+  .sauce-toggle { background: white; border: 1.5px solid var(--petinos-border); color: var(--petinos-black); padding: 8px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 500; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s; white-space: nowrap; }
+  .sauce-toggle:hover { border-color: var(--petinos-red); color: var(--petinos-red); }
+  .sauce-toggle.active { background: var(--petinos-red); border-color: var(--petinos-red); color: white; font-weight: 600; }
+  .sauce-add { width: 32px; height: 32px; border-radius: 50%; background: var(--petinos-red); color: white; border: none; font-size: 19px; font-weight: 700; cursor: pointer; padding-bottom: 2px; }
+  /* Notes */
+  .notes-area { width: 100%; padding: 12px; border: 1px solid var(--petinos-border); border-radius: 10px; font-family: inherit; font-size: 13.5px; resize: none; min-height: 64px; }
+  /* Footer modal */
+  .dish-modal-footer { padding: 16px 24px; border-top: 1px solid var(--petinos-border); display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
+  .dish-qty { display: flex; align-items: center; background: var(--petinos-cream); border-radius: 12px; padding: 4px; }
+  .dish-qty button { background: white; border: none; width: 36px; height: 36px; border-radius: 8px; cursor: pointer; font-size: 18px; font-weight: 700; color: var(--petinos-red); }
+  .dish-qty span { padding: 0 16px; font-weight: 700; font-size: 16px; }
+  .add-to-cart { flex: 1; background: var(--petinos-red); color: white; border: none; padding: 16px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; font-family: 'Inter', sans-serif; display: flex; justify-content: space-between; align-items: center; }
+  .add-to-cart:hover { background: var(--petinos-red-dark); }
+  /* Scrollbars */
+  .ipad-sidebar::-webkit-scrollbar, .ipad-main::-webkit-scrollbar, .cart-items::-webkit-scrollbar, .dish-modal-body::-webkit-scrollbar { width: 5px; }
+  .ipad-sidebar::-webkit-scrollbar-thumb, .ipad-main::-webkit-scrollbar-thumb, .cart-items::-webkit-scrollbar-thumb, .dish-modal-body::-webkit-scrollbar-thumb { background: var(--petinos-border); border-radius: 3px; }
+
+  /* ===== ÉCRAN D'ACCUEIL IPAD ===== */
+  .ipad-welcome {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    overflow: hidden;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    background: var(--petinos-cream);
+  }
+  .ipad-welcome.hidden { display: none; }
+  .welcome-hero {
+    height: 46%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+  }
+  .welcome-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(26,26,26,0.25), rgba(26,26,26,0.75));
+  }
+  .welcome-logo {
+    width: 92px; height: 92px;
+    background: white;
+    border-radius: 50%;
+    padding: 10px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+    margin-bottom: 18px;
+  }
+  .welcome-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .welcome-title { font-family: 'Fraunces', serif; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; position: relative; z-index: 2; line-height: 1.05; }
+  .welcome-sub { font-size: 16px; opacity: 0.95; margin-top: 8px; position: relative; z-index: 2; font-weight: 400; }
+  .welcome-table { position: relative; z-index: 2; margin-top: 16px; background: var(--petinos-red); padding: 8px 22px; border-radius: 30px; font-weight: 700; font-size: 15px; box-shadow: 0 4px 14px rgba(200,32,44,0.4); }
+  .welcome-table .tn { font-family: 'Fraunces', serif; font-size: 19px; }
+
+  .welcome-body { flex: 1; padding: 30px 40px; display: flex; flex-direction: column; }
+  .welcome-prompt { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-align: center; margin-bottom: 22px; color: var(--petinos-black); }
+  .welcome-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; }
+  .welcome-card {
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.25s;
+    min-height: 120px;
+    display: flex;
+    align-items: flex-end;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  }
+  .welcome-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.16); }
+  .welcome-card-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .welcome-card-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,26,26,0.05), rgba(26,26,26,0.78)); }
+  .welcome-card.featured { grid-column: 1 / -1; min-height: 100px; }
+  .welcome-card-content { position: relative; z-index: 2; padding: 18px 20px; color: white; }
+  .welcome-card-title { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+  .welcome-card-sub { font-size: 12.5px; opacity: 0.92; margin-top: 2px; text-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+  .welcome-card-icon { position: absolute; top: 16px; right: 16px; z-index: 2; width: 38px; height: 38px; background: rgba(255,255,255,0.2); backdrop-filter: blur(6px); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; }
+
+  .welcome-server-btn {
+    margin-top: 18px;
+    background: var(--petinos-yellow);
+    color: var(--petinos-black);
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    letter-spacing: -0.01em;
+    box-shadow: 0 4px 14px rgba(245,197,24,0.4);
+    transition: all 0.2s;
+  }
+  .welcome-server-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(245,197,24,0.6); }
+</style>
+</head>
+<body>
+<div class="ipad-frame">
+  <!-- ÉCRAN D'ACCUEIL -->
+  <div class="ipad-welcome" id="ipadWelcome">
+    <div class="welcome-hero" style="background-image: url('https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=1200&q=80');">
+      <div class="welcome-logo"><img id="welcomeLogo" alt="Petinos"></div>
+      <div class="welcome-title">Bienvenue chez Petinos</div>
+      <div class="welcome-sub">Déjeuner & brunch · Depuis 25 ans</div>
+      <div class="welcome-table">Table <span class="tn"># 12</span></div>
+    </div>
+    <div class="welcome-body">
+      <div class="welcome-prompt">Que souhaitez-vous faire?</div>
+      <div class="welcome-grid">
+        <div class="welcome-card featured" onclick="enterMenu()">
+          <div class="welcome-card-bg" style="background-image: url('https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80');"></div>
+          <div class="welcome-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 6h18l-2 13H5L3 6z"/><path d="M3 6L2 3H0"/><circle cx="9" cy="22" r="1"/><circle cx="17" cy="22" r="1"/></svg>
+          </div>
+          <div class="welcome-card-content">
+            <div class="welcome-card-title">Commander à ma table</div>
+            <div class="welcome-card-sub">Parcourez le menu et commandez directement</div>
+          </div>
+        </div>
+        <div class="welcome-card" onclick="enterMenu()">
+          <div class="welcome-card-bg" style="background-image: url('https://images.unsplash.com/photo-1533920379810-6bedac961555?w=600&q=80');"></div>
+          <div class="welcome-card-content">
+            <div class="welcome-card-title">Voir le menu</div>
+            <div class="welcome-card-sub">Consulter sans commander</div>
+          </div>
+        </div>
+        <div class="welcome-card" onclick="welcomeServer()">
+          <div class="welcome-card-bg" style="background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80');"></div>
+          <div class="welcome-card-content">
+            <div class="welcome-card-title">Appeler le serveur</div>
+            <div class="welcome-card-sub">Besoin d'aide ou l'addition</div>
+          </div>
+        </div>
+        <div class="welcome-card" onclick="enterMenuCategory('breuvages')">
+          <div class="welcome-card-bg" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80');"></div>
+          <div class="welcome-card-content">
+            <div class="welcome-card-title">Cafés & breuvages</div>
+            <div class="welcome-card-sub">Lattés, smoothies, jus frais</div>
+          </div>
+        </div>
+        <div class="welcome-card" onclick="enterMenuCategory('enfants')">
+          <div class="welcome-card-bg" style="background-image: url('https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=600&q=80');"></div>
+          <div class="welcome-card-content">
+            <div class="welcome-card-title">Menu enfants</div>
+            <div class="welcome-card-sub">10 ans et moins</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ipad-header">
+    <div class="header-left" onclick="backToWelcome()" style="cursor: pointer;" title="Retour à l'accueil">
+      <div class="header-logo"><img src="data:image/jpeg;base64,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NY4/Fnbt9crJt9ruEOuLrepfZfZKyhpaaNrZHGRphfO4kjbjB84cA8bfXPG9RAV7oDptDoPUWqa3TszBarvHA6itkji2Khka+d8rIyAdsTnTbw0D3S5+ABhePT7SustHdLLVouifY5Ki30ns0dxfPIQDknzPK8vkjOdu7kjurIRAQGXQs9Z1PvGoLoy31tkumn4rJPRylz3vYySR5c4Fu0hwlLS36Zyc4TSOg5qXSVRojWH6M1RpyCbbbBWRGSUUrXAwwzteC2R0eABJkZDW5GQSZ8iA12nbFZtOWplqsFqorXQRuc5lNSQtijaSckhrRgZPKh+ltM6s09e9XV9MLJP/AGgunt8RkqJR7P8AqY4g0tEfv8R7uHN7447qwUQFWV3Sqq/uv1hp+G7Q1uodXec+6XWpjMbHSyMDMsjbuLY2NADWZOAOXEklS59pvD6jTEhbQAWtxdVfrn5cTA+L3Pc/zZ5x2x9VJUQEFr+nVF/ezbuoFrnNFUe827UzeI64iCSOGVwHHmxiRzQ71Y4j0C8tJ6a1Pp3UurrtHFZ6uPUFybWsjdVyRmENgji2k+Ud2fLBzx3xz3U/RAV9qLSWp71W6Lrqmttj6ixXZ9yquXta/dHLGIY8N4a1suA48nYMjklZOl9H3LSuubxW2Sspv7MXlwqp7XJlrqOtJ/WSwEAjZIMFzDj38uBGSDOEQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQH//Z" alt="Petinos"></div>
+      <div><div class="header-title">Petinos Boucherville</div><div class="header-sub">Bienvenue à votre table</div></div>
+    </div>
+    <div class="table-badge">Table <span class="tn"># 12</span></div>
+    <div class="header-right">
+      <button class="call-server-btn" onclick="openServer()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        Appeler le serveur
+      </button>
+      <button class="header-icon-btn">FR</button>
+    </div>
+  </div>
+  <div class="ipad-sidebar" id="sidebar"></div>
+  <div class="ipad-main" id="main"></div>
+  <div class="ipad-cart">
+    <div class="cart-header"><div class="cart-title">Commande</div><button class="cart-clear" onclick="clearCart()">Vider</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-sum-line"><span>Sous-total</span><span id="subtotal">0,00 $</span></div>
+      <div class="cart-sum-line"><span>Taxes (14,975%)</span><span id="taxes">0,00 $</span></div>
+      <div class="cart-sum-line total"><span>Total</span><span id="total">0,00 $</span></div>
+      <button class="submit-btn" onclick="submitOrder()">Envoyer en cuisine</button>
+    </div>
+  </div>
+  <!-- Server Modal -->
+  <div class="overlay" id="serverOverlay">
+    <div class="server-modal">
+      <div class="server-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="38" height="38" style="color: var(--petinos-black);"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div>
+      <div class="server-title">Appeler le serveur</div>
+      <div class="server-text">Comment pouvons-nous vous aider?</div>
+      <div class="reasons">
+        <div class="reason selected" onclick="selReason(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="26" height="26"><rect x="3" y="6" width="18" height="12" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="7" y1="14" x2="11" y2="14"/></svg><span class="reason-title">L'addition</span><span class="reason-sub">Demander à payer</span></div>
+        <div class="reason" onclick="selReason(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="26" height="26"><path d="M12 5v14M5 12h14"/></svg><span class="reason-title">Manque quelque chose</span><span class="reason-sub">Ustensile, eau, condiment…</span></div>
+        <div class="reason" onclick="selReason(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="26" height="26"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="reason-title">Problème avec un plat</span><span class="reason-sub">Erreur, cuisson, allergie…</span></div>
+        <div class="reason" onclick="selReason(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="26" height="26"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span class="reason-title">Autre besoin</span><span class="reason-sub">Parler à un serveur</span></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeServer()">Annuler</button>
+        <button class="btn-confirm" onclick="callServer()">Appeler maintenant</button>
+      </div>
+    </div>
+  </div>
+  <!-- Dish Modal -->
+  <div class="overlay" id="dishOverlay">
+    <div class="dish-modal">
+      <div class="dish-modal-top">
+        <button class="dish-modal-back" onclick="closeDish()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+        <div class="dish-modal-toptitle" id="dishTopTitle">Personnaliser</div>
+      </div>
+      <div class="dish-modal-body" id="dishBody"></div>
+      <div class="dish-modal-footer">
+        <div class="dish-qty"><button onclick="changeDishQty(-1)">−</button><span id="dishQty">1</span><button onclick="changeDishQty(1)">+</button></div>
+        <button class="add-to-cart" onclick="addDishToCart()"><span>Ajouter</span><span id="dishTotal">0,00 $</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="toast hidden" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><polyline points="20 6 9 17 4 12"/></svg><span id="toastText"></span></div>
+</div>
+<script>
+  // ===== DONNÉES =====
+  const categories = [
+    { section: 'Le matin', items: [
+      { id: 'benedictine', name: 'Œufs Bénédictine', count: 15 },
+      { id: 'oeufs', name: 'Œufs frais', count: 8 },
+      { id: 'omelettes', name: 'Omelettes', count: 17 },
+      { id: 'gaufres', name: 'Gaufres belges', count: 8 },
+      { id: 'pains-dores', name: 'Pains dorés', count: 10 },
+      { id: 'crepes', name: 'Crêpes', count: 12 }
+    ]},
+    { section: 'Le midi', items: [
+      { id: 'burgers', name: 'Burgers', count: 9 },
+      { id: 'sandwichs', name: 'Sandwichs', count: 8 },
+      { id: 'salades', name: 'Salades', count: 7 }
+    ]},
+    { section: 'Spécialités', items: [
+      { id: 'sante', name: 'Carte Santé', count: 8 },
+      { id: 'enfants', name: 'Menu Enfants', count: 10 },
+      { id: 'breuvages', name: 'Breuvages', count: 12 }
+    ]}
+  ];
+
+  const dishes = {
+    'benedictine': {
+      banner: 'https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=400&q=80',
+      bannerTitle: 'Œufs Bénédictine',
+      bannerSub: '15 variétés · 2 œufs pochés sur muffin anglais, servis avec fruits frais et pommes de terre',
+      list: [
+        { id: 'hollandais', name: 'Hollandais', price: 20, desc: 'Jambon, fromage suisse et sauce hollandaise', tag: 'popular',
+          cooking: ['Œufs pochés mollets', 'Œufs pochés fermes'], extraEggs: {max:4, price:2},
+          ingredients: ['Jambon', 'Fromage suisse', 'Sauce hollandaise'],
+          extras: [{name:'Extra jambon', sub:'Double portion', price:3.95}, {name:'Extra fromage', sub:'Tranche', price:2.50}, {name:'Avocat tranché', sub:'Demi-avocat', price:3.50}],
+          sub: {name:'Sauce hollandaise', alts:['Sauce béchamel', 'Sauce brune']}, sides: true, drinks: true },
+        { id: 'florentine', name: 'Florentine', price: 20, desc: 'Épinards, fromage suisse et sauce béchamel',
+          cooking: ['Œufs pochés mollets', 'Œufs pochés fermes'], extraEggs: {max:4, price:2},
+          ingredients: ['Épinards', 'Fromage suisse', 'Sauce béchamel'],
+          extras: [{name:'Extra fromage', sub:'Tranche', price:2.50}, {name:'Bacon', sub:'3 tranches', price:3.95}, {name:'Champignons', sub:'Sautés', price:2.95}], sides: true, drinks: true },
+        { id: 'gaspesien', name: 'Gaspésien', price: 24, desc: 'Saumon fumé, câpres, oignons et sauce hollandaise', tag: 'popular',
+          cooking: ['Œufs pochés mollets', 'Œufs pochés fermes'], extraEggs: {max:4, price:2},
+          ingredients: ['Saumon fumé', 'Câpres', 'Oignons', 'Sauce hollandaise'],
+          extras: [{name:'Extra saumon fumé', sub:'Double portion', price:4.95}, {name:'Avocat tranché', sub:'Demi-avocat', price:3.50}], sides: true, drinks: true },
+        { id: 'steak-philly', name: 'Steak philly', price: 22, desc: 'Steak, champignons, fromage suisse et sauce hollandaise', tag: 'new',
+          cooking: ['Œufs pochés mollets', 'Œufs pochés fermes'], steakCooking: ['Saignant', 'Mi-saignant', 'Médium', 'Bien cuit'], extraEggs: {max:4, price:2},
+          ingredients: ['Steak', 'Champignons', 'Fromage suisse', 'Sauce hollandaise'],
+          extras: [{name:'Extra steak', sub:'Double portion', price:5.95}, {name:'Oignons caramélisés', sub:'Maison', price:2.00}], sides: true, drinks: true },
+        { id: 'californien', name: 'Californien', price: 23, desc: 'Poulet grillé, Monterey Jack, champignons et béchamel',
+          cooking: ['Œufs pochés mollets', 'Œufs pochés fermes'], extraEggs: {max:4, price:2},
+          ingredients: ['Poulet grillé', 'Monterey Jack', 'Champignons', 'Sauce béchamel'],
+          extras: [{name:'Extra poulet', sub:'Double portion', price:4.95}, {name:'Avocat tranché', sub:'Demi-avocat', price:3.50}], sides: true, drinks: true },
+        { id: 'viande-fumee', name: 'Viande fumée', price: 22, desc: 'Viande fumée effilochée, fromage suisse et sauce hollandaise',
+          cooking: ['Œufs pochés mollets', 'Œufs pochés fermes'], extraEggs: {max:4, price:2},
+          ingredients: ['Viande fumée', 'Fromage suisse', 'Sauce hollandaise'],
+          extras: [{name:'Extra viande fumée', sub:'Double portion', price:5.95}, {name:'Cornichons', sub:'Maison', price:1.50}], sides: true, drinks: true },
+        { id: 'avocats', name: 'Avocats', price: 22, desc: "Tartinade d'avocats, bacon et sauce hollandaise",
+          cooking: ['Œufs pochés mollets', 'Œufs pochés fermes'], extraEggs: {max:4, price:2},
+          ingredients: ['Tartinade d\'avocats', 'Bacon', 'Sauce hollandaise'],
+          extras: [{name:'Extra avocat', sub:'Demi-avocat', price:3.50}, {name:'Extra bacon', sub:'2 tranches', price:3.95}], sides: true, drinks: true },
+        { id: 'classique', name: 'Classique jambon', price: 19, desc: 'Jambon et sauce hollandaise',
+          cooking: ['Œufs pochés mollets', 'Œufs pochés fermes'], extraEggs: {max:4, price:2},
+          ingredients: ['Jambon', 'Sauce hollandaise'],
+          extras: [{name:'Fromage suisse', sub:'Tranche', price:2.50}, {name:'Épinards', sub:'Frais', price:2.00}], sides: true, drinks: true }
+      ]
+    },
+    'oeufs': {
+      banner: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&q=80',
+      bannerTitle: 'Les bons œufs frais',
+      bannerSub: 'Cuisson à votre goût · Servis avec pommes de terre maison, rôties et café',
+      list: [
+        { id: 'oeufs-gout', name: 'Œufs à votre goût', price: 10, desc: '1 ou 2 œufs cuits à votre goût', tag: 'popular',
+          eggCount: true, cooking: ['Tournés', 'Tournés pas trop cuits', 'Miroir', 'Brouillés', 'Pochés mollets', 'Pochés fermes'], extraEggs: {max:5, price:1},
+          ingredients: [],
+          extras: [{name:'Bacon', sub:'3 tranches', price:3.95}, {name:'Saucisses', sub:'2 saucisses', price:3.95}, {name:'Jambon', sub:'Portion', price:3.95}, {name:'Fèves au lard', sub:'Maison', price:3.75}],
+          sauces: ['Ketchup', 'Sauce piquante', 'Sauce HP'], sides: true, bread: true, drinks: true },
+        { id: 'oeufs-viande', name: 'Œufs et choix de viande', price: 12, desc: 'Bacon, saucisses, jambon ou bologne',
+          eggCount: true, cooking: ['Tournés', 'Tournés pas trop cuits', 'Miroir', 'Brouillés'], extraEggs: {max:5, price:1},
+          ingredients: ['Viande au choix'],
+          extras: [{name:'Extra bacon', sub:'3 tranches', price:3.95}, {name:'Fruits frais', sub:'Saison', price:3.75}],
+          sauces: ['Ketchup', 'Sauce piquante', 'Sauce HP'], sides: true, bread: true, drinks: true },
+        { id: 'oeufs-steak', name: 'Œufs et steak', price: 21, desc: 'Steak grillé et 2 œufs à votre goût',
+          eggCount: true, cooking: ['Tournés', 'Miroir', 'Brouillés'], steakCooking: ['Saignant', 'Mi-saignant', 'Médium', 'Bien cuit'], extraEggs: {max:5, price:1},
+          ingredients: ['Steak'],
+          extras: [{name:'Champignons sautés', sub:'Portion', price:2.95}, {name:'Oignons caramélisés', sub:'Maison', price:2.00}],
+          sauces: ['Sauce poivre', 'Sauce HP'], sides: true, bread: true, drinks: true },
+        { id: 'oeufs-saumon', name: 'Œufs et saumon fumé', price: 19, desc: 'Saumon fumé, câpres et 2 œufs pochés',
+          cooking: ['Pochés mollets', 'Pochés fermes'], extraEggs: {max:5, price:1},
+          ingredients: ['Saumon fumé', 'Câpres'],
+          extras: [{name:'Avocat', sub:'Demi', price:3.50}, {name:'Fromage à la crème', sub:'Portion', price:1.50}], sides: true, bread: true, drinks: true }
+      ]
+    },
+    'omelettes': {
+      banner: 'https://images.unsplash.com/photo-1510693206972-df098062cb71?w=400&q=80',
+      bannerTitle: 'Nos omelettes',
+      bannerSub: '17 variétés · Servies avec fruits frais, pommes de terre maison, rôties et café',
+      list: [
+        { id: 'western', name: 'Western', price: 18, desc: 'Jambon, oignons et piments', tag: 'popular',
+          cooking: ['Baveuse', 'Régulière', 'Bien cuite'], eggOption: {label:"Blancs d'œufs seulement", price:2.95}, extraEggs: {max:5, price:1},
+          ingredients: ['Jambon', 'Oignons', 'Piments'],
+          extras: [{name:'Extra bacon', sub:'2 tranches', price:3.95}, {name:'Extra fromage', sub:'Cheddar, suisse', price:2.50}, {name:'Champignons', sub:'Sautés', price:2.95}, {name:'Avocat', sub:'Demi', price:3.50}],
+          sauces: ['Ketchup', 'Sauce piquante', 'Sauce HP'], sides: true, bread: true, drinks: true },
+        { id: 'trois-fromages', name: 'Trois fromages', price: 18, desc: 'Cheddar, Monterey Jack et suisse',
+          cooking: ['Baveuse', 'Régulière', 'Bien cuite'], eggOption: {label:"Blancs d'œufs seulement", price:2.95}, extraEggs: {max:5, price:1},
+          ingredients: ['Cheddar', 'Monterey Jack', 'Suisse'],
+          extras: [{name:'Bacon', sub:'2 tranches', price:3.95}, {name:'Champignons', sub:'Sautés', price:2.95}],
+          sauces: ['Ketchup', 'Sauce piquante'], sides: true, bread: true, drinks: true },
+        { id: 'grecque', name: 'Grecque', price: 19, desc: 'Feta, tomates, origan, oignons et olives noires',
+          cooking: ['Baveuse', 'Régulière', 'Bien cuite'], eggOption: {label:"Blancs d'œufs seulement", price:2.95}, extraEggs: {max:5, price:1},
+          ingredients: ['Feta', 'Tomates', 'Origan', 'Oignons', 'Olives noires'],
+          extras: [{name:'Extra feta', sub:'Portion', price:2.50}, {name:'Épinards', sub:'Frais', price:2.00}],
+          sauces: ['Sauce piquante', 'Tzatziki'], sides: true, bread: true, drinks: true },
+        { id: 'tex-mex', name: 'Tex-Mex', price: 19, desc: 'Légumes, salsa douce, steak et cheddar',
+          cooking: ['Baveuse', 'Régulière', 'Bien cuite'], extraEggs: {max:5, price:1},
+          ingredients: ['Légumes', 'Salsa douce', 'Steak', 'Cheddar'],
+          extras: [{name:'Guacamole', sub:'Maison', price:3.50}, {name:'Crème sure', sub:'Portion', price:1.50}, {name:'Jalapeños', sub:'Frais', price:1.50}],
+          sauces: ['Salsa piquante', 'Crème sure'], sides: true, bread: true, drinks: true },
+        { id: 'jardiniere', name: 'Jardinière', price: 17, desc: 'Poivrons, champignons, oignons, tomates et brocoli',
+          cooking: ['Baveuse', 'Régulière', 'Bien cuite'], eggOption: {label:"Blancs d'œufs seulement", price:2.95}, extraEggs: {max:5, price:1},
+          ingredients: ['Poivrons', 'Champignons', 'Oignons', 'Tomates', 'Brocoli'],
+          extras: [{name:'Fromage', sub:'Tranche', price:2.50}, {name:'Avocat', sub:'Demi', price:3.50}],
+          sauces: ['Sauce piquante'], sides: true, bread: true, drinks: true },
+        { id: 'philly', name: 'Philly cheese', price: 20, desc: 'Steak, oignons, poivrons et fromage suisse',
+          cooking: ['Baveuse', 'Régulière', 'Bien cuite'], steakCooking: ['Saignant', 'Médium', 'Bien cuit'], extraEggs: {max:5, price:1},
+          ingredients: ['Steak', 'Oignons', 'Poivrons', 'Fromage suisse'],
+          extras: [{name:'Extra steak', sub:'Portion', price:5.95}, {name:'Champignons', sub:'Sautés', price:2.95}],
+          sauces: ['Sauce HP'], sides: true, bread: true, drinks: true }
+      ]
+    },
+    'gaufres': {
+      banner: 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=400&q=80',
+      bannerTitle: 'Gaufres belges',
+      bannerSub: '8 variétés · Servies avec café ou thé noir',
+      list: [
+        { id: 'gaufre-nature', name: 'Nature', price: 14, desc: 'Gaufre belge traditionnelle, sucre en poudre',
+          sweetSauces: true,
+          extras: [{name:'Fruits frais', sub:'Saison', price:3.75}, {name:'Crème fouettée', sub:'Maison', price:2.95}, {name:'Bananes', sub:'1 banane', price:2.00}, {name:'Pépites chocolat', sub:'Belge', price:2.50}, {name:'Nutella', sub:'Pot', price:2.50}], drinks: true },
+        { id: 'gaufre-fruits', name: 'Aux fruits frais', price: 19, desc: 'Bleuets, fraises ou framboises au choix',
+          sweetSauces: true, ingredients: ['Fruits frais'],
+          extras: [{name:'Crème fouettée', sub:'Maison', price:2.95}, {name:'Nutella', sub:'Pot', price:2.50}, {name:'Garniture gâteau fromage', sub:'Crémeux', price:2.95}], drinks: true },
+        { id: 'gaufre-poulet', name: 'Poulet frit au miel', price: 21, desc: "Poulet frit, échalotes, miel et sirop d'érable", tag: 'new',
+          sweetSauces: true, ingredients: ['Poulet frit', 'Échalotes'],
+          extras: [{name:'Extra poulet', sub:'Double', price:4.95}, {name:'Crème fouettée', sub:'Maison', price:2.95}], drinks: true },
+        { id: 'gaufre-choco', name: 'Chocolat banane', price: 18, desc: 'Pépites de chocolat, bananes et crème fouettée',
+          sweetSauces: true, ingredients: ['Pépites chocolat', 'Bananes', 'Crème fouettée'],
+          extras: [{name:'Nutella', sub:'Pot', price:2.50}, {name:'Fraises', sub:'Fraîches', price:3.50}], drinks: true }
+      ]
+    },
+    'pains-dores': {
+      banner: 'https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&q=80',
+      bannerTitle: 'Trois pains dorés',
+      bannerSub: '10 variétés · Servis avec café ou thé noir',
+      list: [
+        { id: 'pain-nature', name: 'Nature', price: 14, desc: '3 tranches de pain brioché trempées dans nos œufs',
+          sweetSauces: true,
+          extras: [{name:'Fruits frais', sub:'Saison', price:3.75}, {name:'Crème fouettée', sub:'Maison', price:2.95}, {name:'Bananes', sub:'1 banane', price:2.00}, {name:'Nutella', sub:'Pot', price:2.50}, {name:'Bacon', sub:'3 tranches', price:3.95}], drinks: true },
+        { id: 'pain-raisins', name: 'Pain aux raisins', price: 15, desc: 'Pain aux raisins doré',
+          sweetSauces: true,
+          extras: [{name:'Fruits frais', sub:'Saison', price:3.75}, {name:'Crème anglaise', sub:'Maison', price:2.50}], drinks: true },
+        { id: 'pain-fruits', name: 'Aux fruits frais', price: 18, desc: 'Pain doré garni de fruits frais et crème fouettée',
+          sweetSauces: true, ingredients: ['Fruits frais', 'Crème fouettée'],
+          extras: [{name:'Nutella', sub:'Pot', price:2.50}, {name:'Sirop d\'érable extra', sub:'Pichet', price:2.95}], drinks: true },
+        { id: 'pain-cheesecake', name: 'Gâteau au fromage', price: 20, desc: 'Garniture gâteau au fromage, fraises et coulis', tag: 'popular',
+          sweetSauces: true, ingredients: ['Garniture gâteau fromage', 'Fraises'],
+          extras: [{name:'Crème fouettée', sub:'Maison', price:2.95}, {name:'Coulis chocolat', sub:'Portion', price:1.50}], drinks: true }
+      ]
+    },
+    'crepes': {
+      banner: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=80',
+      bannerTitle: 'Crêpes au babeurre',
+      bannerSub: '12 variétés · Servies avec café ou thé noir',
+      list: [
+        { id: 'crepe-nature', name: 'Nature', price: 15, desc: '3 crêpes moelleuses au babeurre',
+          sweetSauces: true,
+          extras: [{name:'Fruits frais', sub:'Saison', price:3.75}, {name:'Crème fouettée', sub:'Maison', price:2.95}, {name:'Bleuets', sub:'Frais', price:3.50}, {name:'Nutella', sub:'Pot', price:2.50}], drinks: true },
+        { id: 'crepe-oreo', name: 'Oréo, Nutella et gâteau fromage', price: 21, desc: 'Crêpes garnies gourmandes', tag: 'popular',
+          sweetSauces: true, ingredients: ['Oréo', 'Nutella', 'Gâteau fromage'],
+          extras: [{name:'Crème fouettée', sub:'Maison', price:2.95}, {name:'Bananes', sub:'1 banane', price:2.00}], drinks: true },
+        { id: 'crepe-fruits', name: 'Aux fruits frais', price: 18, desc: 'Crêpes garnies de fruits frais de saison',
+          sweetSauces: true, ingredients: ['Fruits frais'],
+          extras: [{name:'Crème fouettée', sub:'Maison', price:2.95}, {name:'Sirop d\'érable extra', sub:'Pichet', price:2.95}], drinks: true },
+        { id: 'crepe-jambon', name: 'Champêtre (jambon fromage)', price: 17, desc: 'Crêpes salées au jambon et fromage suisse',
+          ingredients: ['Jambon', 'Fromage suisse'],
+          extras: [{name:'Extra jambon', sub:'Portion', price:3.95}, {name:'Champignons', sub:'Sautés', price:2.95}],
+          sauces: ['Béchamel'], drinks: true }
+      ]
+    },
+    'burgers': {
+      banner: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80',
+      bannerTitle: 'Burgers Angus AAA',
+      bannerSub: '9 variétés · Demi-livre · Servis avec frites et salade',
+      list: [
+        { id: 'burger-petinos', name: 'Burger Petinos', price: 27, desc: 'Fromage suisse, bacon, champignons sautés, laitue, tomates', tag: 'popular',
+          cooking: ['Saignant', 'Médium', 'Bien cuit'],
+          ingredients: ['Fromage suisse', 'Bacon', 'Champignons', 'Laitue', 'Tomates', 'Oignons', 'Cornichons'],
+          extras: [{name:'Extra boulette', sub:'Demi-livre', price:5.95}, {name:'Extra bacon', sub:'2 tranches', price:3.95}, {name:'Œuf tourné', sub:'1 œuf', price:2.00}],
+          sauces: ['Ketchup', 'Mayo', 'Moutarde', 'BBQ'], drinks: true },
+        { id: 'burger-classique', name: 'Classique', price: 22, desc: 'Boulette Angus, laitue, tomates, oignons et cornichons',
+          cooking: ['Saignant', 'Médium', 'Bien cuit'],
+          ingredients: ['Laitue', 'Tomates', 'Oignons', 'Cornichons'],
+          extras: [{name:'Fromage', sub:'Tranche', price:2.50}, {name:'Bacon', sub:'2 tranches', price:3.95}],
+          sauces: ['Ketchup', 'Mayo', 'Moutarde'], drinks: true },
+        { id: 'burger-champignon', name: 'Champignons Suisse', price: 24, desc: 'Champignons sautés et fromage suisse fondant',
+          cooking: ['Saignant', 'Médium', 'Bien cuit'],
+          ingredients: ['Champignons', 'Fromage suisse', 'Laitue', 'Tomates'],
+          extras: [{name:'Extra champignons', sub:'Portion', price:2.95}, {name:'Oignons caramélisés', sub:'Maison', price:2.00}],
+          sauces: ['Mayo', 'BBQ'], drinks: true },
+        { id: 'burger-poulet', name: 'Poulet grillé', price: 23, desc: 'Poitrine de poulet grillée, laitue, tomates et mayo',
+          ingredients: ['Poulet grillé', 'Laitue', 'Tomates'],
+          extras: [{name:'Avocat', sub:'Demi', price:3.50}, {name:'Bacon', sub:'2 tranches', price:3.95}],
+          sauces: ['Mayo', 'Sauce épicée'], drinks: true }
+      ]
+    },
+    'sandwichs': {
+      banner: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&q=80',
+      bannerTitle: 'Sandwichs',
+      bannerSub: '8 variétés · Servis avec pommes de terre maison',
+      list: [
+        { id: 'club', name: 'Club Birmingham', price: 20, desc: 'Poulet, bacon, laitue, tomates sur pain grillé', tag: 'popular',
+          ingredients: ['Poulet', 'Bacon', 'Laitue', 'Tomates'],
+          extras: [{name:'Frites', sub:'Portion', price:3.50}, {name:'Fromage', sub:'Tranche', price:2.50}],
+          sauces: ['Mayo', 'Moutarde'], drinks: true },
+        { id: 'grilled-cheese', name: 'Fromage grillé', price: 14, desc: 'Cheddar fondant sur pain doré',
+          ingredients: ['Cheddar'],
+          extras: [{name:'Bacon', sub:'2 tranches', price:3.95}, {name:'Tomates', sub:'Tranches', price:1.50}],
+          sauces: ['Ketchup'], drinks: true },
+        { id: 'wrap-poulet', name: 'Wrap au poulet', price: 18, desc: 'Poulet grillé, laitue, tomates, fromage et sauce César',
+          ingredients: ['Poulet grillé', 'Laitue', 'Tomates', 'Fromage'],
+          extras: [{name:'Avocat', sub:'Demi', price:3.50}, {name:'Bacon', sub:'2 tranches', price:3.95}],
+          sauces: ['César', 'Ranch'], drinks: true }
+      ]
+    },
+    'salades': {
+      banner: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80',
+      bannerTitle: 'Salades',
+      bannerSub: '7 variétés · Café ou thé inclus',
+      list: [
+        { id: 'cesar', name: 'César original', price: 16, desc: 'Romaine, croûtons, parmesan, vinaigrette César', tag: 'popular',
+          ingredients: ['Croûtons', 'Parmesan', 'Bacon'],
+          extras: [{name:'Poulet grillé', sub:'Portion', price:4.95}, {name:'Saumon fumé', sub:'Portion', price:5.95}, {name:'Crevettes', sub:'5 crevettes', price:5.95}], drinks: true },
+        { id: 'grecque-salade', name: 'Grecque', price: 17, desc: 'Tomates, concombres, feta, olives et oignons rouges',
+          ingredients: ['Feta', 'Olives', 'Concombres', 'Tomates', 'Oignons rouges'],
+          extras: [{name:'Poulet grillé', sub:'Portion', price:4.95}, {name:'Extra feta', sub:'Portion', price:2.50}], drinks: true },
+        { id: 'cobb', name: 'Cobb', price: 19, desc: 'Poulet, bacon, œuf, avocat, fromage bleu et tomates',
+          ingredients: ['Poulet', 'Bacon', 'Œuf', 'Avocat', 'Fromage bleu', 'Tomates'],
+          extras: [{name:'Extra avocat', sub:'Demi', price:3.50}], drinks: true }
+      ]
+    },
+    'sante': {
+      banner: 'https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=400&q=80',
+      bannerTitle: 'Carte Santé',
+      bannerSub: '8 variétés · Café ou thé inclus',
+      list: [
+        { id: 'proteine', name: 'Assiette protéinée', price: 21, desc: "Omelette aux blancs d'œufs, bagel, fromage cottage, müslix et fruits", tag: 'popular',
+          ingredients: ['Müslix', 'Fromage cottage', 'Fruits frais'], extraEggs: {max:4, price:1},
+          extras: [{name:'Avocat', sub:'Demi', price:3.50}, {name:'Beurre d\'amande', sub:'Portion', price:1.50}], drinks: true },
+        { id: 'bol-acai', name: 'Bol açaï', price: 16, desc: 'Açaï, granola, banane, bleuets et miel',
+          ingredients: ['Granola', 'Banane', 'Bleuets', 'Miel'],
+          extras: [{name:'Beurre d\'arachide', sub:'Portion', price:1.50}, {name:'Graines de chia', sub:'Portion', price:1.00}], drinks: true },
+        { id: 'gruau', name: 'Gruau aux fruits', price: 12, desc: 'Gruau crémeux, fruits frais, cassonade et cannelle',
+          ingredients: ['Fruits frais', 'Cassonade', 'Cannelle'],
+          extras: [{name:'Beurre d\'arachide', sub:'Portion', price:1.50}, {name:'Sirop d\'érable', sub:'Pichet', price:2.95}], drinks: true }
+      ]
+    },
+    'enfants': {
+      banner: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=400&q=80',
+      bannerTitle: 'Menu Enfants',
+      bannerSub: '10 ans et moins · Jus ou lait inclus',
+      list: [
+        { id: 'enfant-crepe', name: 'Crêpe au babeurre', price: 10, desc: 'Avec pépites de chocolat ou bananes et Nutella',
+          sweetSauces: true,
+          extras: [{name:'Crème fouettée', sub:'Maison', price:2.95}, {name:'Fruits', sub:'Portion', price:2.00}] },
+        { id: 'enfant-oeufs', name: 'Petit déjeuner', price: 9, desc: '1 œuf, 1 bacon, patates et rôtie',
+          eggCount: false, cooking: ['Tourné', 'Miroir', 'Brouillé'],
+          ingredients: ['Bacon'],
+          extras: [{name:'Fruits', sub:'Portion', price:2.00}], sauces: ['Ketchup'], bread: true },
+        { id: 'enfant-gaufre', name: 'Mini gaufre', price: 9, desc: 'Gaufre avec sirop et fruits',
+          sweetSauces: true,
+          extras: [{name:'Pépites chocolat', sub:'Portion', price:2.00}] }
+      ]
+    },
+    'breuvages': {
+      banner: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80',
+      bannerTitle: 'Breuvages',
+      bannerSub: 'Café, lattés, smoothies et jus frais',
+      list: [
+        { id: 'latte', name: 'Latté Saveur Signature', price: 7, desc: 'Vanille, caramel ou noisette',
+          ingredients: [], extras: [{name:'Shot espresso extra', sub:'1 shot', price:1.00}, {name:'Lait d\'avoine', sub:'Substitut', price:0.75}] },
+        { id: 'smoothie', name: 'Smoothie aux fruits', price: 8, desc: 'Fraises, banane, mangue ou mélange tropical',
+          ingredients: [], extras: [{name:'Protéine', sub:'Scoop', price:1.50}, {name:'Graines de chia', sub:'Portion', price:1.00}] },
+        { id: 'jus-orange', name: "Jus d'orange pressé", price: 5, desc: 'Fraîchement pressé', ingredients: [], extras: [] },
+        { id: 'chocolat-chaud', name: 'Chocolat chaud', price: 5, desc: 'Avec crème fouettée et guimauves',
+          ingredients: ['Crème fouettée', 'Guimauves'], extras: [{name:'Boule de glace', sub:'Vanille', price:2.00}] }
+      ]
+    }
+  };
+
+
+  // ===== ÉTAT =====
+  let currentDish = null;
+  let dishQty = 1;
+  let cart = [];
+
+  // ===== RENDU SIDEBAR =====
+  function renderSidebar() {
+    let html = '';
+    categories.forEach(cat => {
+      html += `<div class="sidebar-section-title">${cat.section}</div>`;
+      cat.items.forEach((item, i) => {
+        const active = (cat.section === 'Le matin' && i === 0) ? ' active' : '';
+        html += `<div class="cat-item${active}" data-cat="${item.id}" onclick="selectCategory('${item.id}', this)"><span>${item.name}</span><span class="count">${item.count}</span></div>`;
+      });
+    });
+    document.getElementById('sidebar').innerHTML = html;
+  }
+
+  function selectCategory(catId, el) {
+    document.querySelectorAll('.cat-item').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    renderMain(catId);
+  }
+
+  // ===== RENDU MAIN =====
+  function renderMain(catId) {
+    const cat = dishes[catId];
+    if (!cat) return;
+    let html = `<div class="section-banner"><div class="section-banner-img" style="background-image: url('${cat.banner}');"></div><div class="section-banner-content"><div class="section-banner-title">${cat.bannerTitle}</div><div class="section-banner-sub">${cat.bannerSub}</div></div></div><div class="menu-grid">`;
+    cat.list.forEach(d => {
+      const tag = d.tag === 'popular' ? '<span class="tag tag-popular">POPULAIRE</span>' : d.tag === 'new' ? '<span class="tag tag-new">NOUVEAU</span>' : '';
+      html += `<div class="menu-card" onclick="openDish('${catId}', '${d.id}')"><div class="menu-card-header"><div class="menu-card-name">${d.name}</div><div class="menu-card-price">${d.price}$</div></div><div class="menu-card-desc">${d.desc}</div>${tag ? '<div class="menu-card-tags">'+tag+'</div>' : ''}<div class="add-icon">+</div></div>`;
+    });
+    html += '</div>';
+    document.getElementById('main').innerHTML = html;
+  }
+
+  // ===== MODAL PLAT =====
+  function openDish(catId, dishId) {
+    const dish = dishes[catId].list.find(d => d.id === dishId);
+    currentDish = dish;
+    dishQty = 1;
+    document.getElementById('dishTopTitle').textContent = dish.name;
+    document.getElementById('dishQty').textContent = '1';
+    renderDishBody(dish);
+    document.getElementById('dishOverlay').classList.add('active');
+    updateDishTotal();
+  }
+
+  function renderDishBody(dish) {
+    let h = `<div class="dish-title">${dish.name}</div><div class="dish-price">${dish.price.toFixed(2).replace('.',',')} $</div><div class="dish-desc">${dish.desc}</div>`;
+
+    if (dish.eggCount) {
+      h += `<div class="opt-group"><div class="opt-head"><div class="opt-title">Nombre d'œufs</div><span class="opt-req">Obligatoire</span></div>
+        <div class="radio-opt" data-g="eggcount" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>1 œuf</span></div></div>
+        <div class="radio-opt selected" data-g="eggcount" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>2 œufs</span></div><span class="opt-price">+1,00 $</span></div></div>`;
+    }
+    if (dish.cooking) {
+      h += `<div class="opt-group"><div class="opt-head"><div class="opt-title">Cuisson</div><span class="opt-req">Obligatoire</span></div>`;
+      dish.cooking.forEach((c,i) => h += `<div class="radio-opt${i===1?' selected':''}" data-g="cooking" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>${c}</span></div></div>`);
+      if (dish.eggOption) h += `<div class="radio-opt" data-g="cooking" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>${dish.eggOption.label}</span></div><span class="opt-price">+${dish.eggOption.price.toFixed(2).replace('.',',')} $</span></div>`;
+      h += `</div>`;
+    }
+    if (dish.steakCooking) {
+      h += `<div class="opt-group"><div class="opt-head"><div class="opt-title">Cuisson du steak</div><span class="opt-req">Obligatoire</span></div>`;
+      dish.steakCooking.forEach((c,i) => h += `<div class="radio-opt${i===2?' selected':''}" data-g="steak" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>${c}</span></div></div>`);
+      h += `</div>`;
+    }
+    if (dish.extraEggs) {
+      h += `<div class="opt-group"><div class="opt-head"><div class="opt-title">Œufs extra</div><span class="opt-opt">Optionnel · max ${dish.extraEggs.max}</span></div>
+        <div class="egg-row" data-price="${dish.extraEggs.price}" data-max="${dish.extraEggs.max}"><div><div class="egg-name">Ajouter des œufs</div><div class="egg-sub">+${dish.extraEggs.price.toFixed(2).replace('.',',')} $ par œuf</div></div>
+        <div class="egg-controls"><button class="egg-btn dis" onclick="eggMinus(this)">\u2212</button><span class="egg-count">0</span><button class="egg-btn" onclick="eggPlus(this)">+</button></div></div></div>`;
+    }
+    if (dish.sweetSauces) {
+      h += `<div class="opt-group"><div class="opt-head"><div class="opt-title">Sirops & sauces</div><span class="opt-opt">Sélectionnez</span></div>
+        <div class="sauce-row" data-name="Sirop de table"><div class="sauce-info"><div class="sauce-name">Sirop de table</div><div class="sauce-sub">Inclus</div></div><div class="sauce-controls"><button class="sauce-toggle active" onclick="sauceToggle(this,'plat')">Sur le plat</button><button class="sauce-toggle" onclick="sauceToggle(this,'part')">À part</button><button class="sauce-toggle" onclick="sauceToggle(this,'sans')">Sans</button></div></div>
+        <div class="sauce-row premium" data-name="Sirop d'érable 100% pur"><div class="sauce-info"><div class="sauce-name">Sirop d'érable 100% pur <span class="premium-tag">RECOMMANDÉ</span></div><div class="sauce-sub">Du Québec · Petit pichet</div></div><div class="sauce-controls"><span class="sauce-price">+2,95 $</span><button class="sauce-add" onclick="sauceAdd(this)">+</button></div></div>
+        <div class="sauce-row" data-name="Miel"><div class="sauce-info"><div class="sauce-name">Miel</div><div class="sauce-sub">Local</div></div><div class="sauce-controls"><span class="sauce-price">+1,95 $</span><button class="sauce-add" onclick="sauceAdd(this)">+</button></div></div>
+        <div class="sauce-row" data-name="Crème anglaise"><div class="sauce-info"><div class="sauce-name">Crème anglaise</div><div class="sauce-sub">Maison</div></div><div class="sauce-controls"><span class="sauce-price">+2,50 $</span><button class="sauce-add" onclick="sauceAdd(this)">+</button></div></div></div>`;
+    }
+    if (dish.sauces) {
+      h += `<div class="opt-group"><div class="opt-head"><div class="opt-title">Sauces & condiments</div><span class="opt-opt">À part · Optionnel</span></div>`;
+      dish.sauces.forEach(s => h += `<div class="sauce-row" data-name="${s}"><div class="sauce-info"><div class="sauce-name">${s}</div><div class="sauce-sub">Petit ramequin</div></div><div class="sauce-controls"><button class="sauce-add" onclick="sauceAdd(this)">+</button></div></div>`);
+      h += `</div>`;
+    }
+    if (dish.ingredients && dish.ingredients.length > 0) {
+      h += `<div class="opt-group"><div class="opt-head"><div class="opt-title">Ingrédients inclus</div><span class="opt-opt">Modifiez à votre goût</span></div>`;
+      dish.ingredients.forEach(ing => h += `<div class="ing-row" data-ing="${ing}"><div class="ing-name">${ing}</div><div class="ing-controls"><button class="ing-btn" onclick="setIng(this)">Peu</button><button class="ing-btn active" onclick="setIng(this)">Normal</button><button class="ing-btn" onclick="setIng(this)">Beaucoup</button><button class="ing-btn remove" onclick="setIng(this)">Retirer</button></div></div>`);
+      h += `</div>`;
+    }
+    if (dish.sub) {
+      h += `<div class="opt-group"><div class="opt-head"><div class="opt-title">Substituer ${dish.sub.name}</div><span class="opt-opt">Optionnel</span></div>
+        <div class="radio-opt selected" data-g="substitution" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>Garder ${dish.sub.name}</span></div></div>`;
+      dish.sub.alts.forEach(a => h += `<div class="radio-opt" data-g="substitution" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>Remplacer par ${a}</span></div></div>`);
+      h += `</div>`;
+    }
+    if (dish.extras && dish.extras.length > 0) {
+      h += `<div class="opt-group"><div class="opt-head"><div class="opt-title">Ajouter des extras</div><span class="opt-opt">Optionnel</span></div>`;
+      dish.extras.forEach(ex => h += `<div class="extra-row" data-price="${ex.price}"><div><div class="extra-name">${ex.name}</div><div class="extra-sub">${ex.sub}</div></div><div class="extra-controls"><span class="extra-price">+${ex.price.toFixed(2).replace('.',',')} $</span><button class="extra-add" onclick="extraAdd(this)">+</button></div></div>`);
+      h += `</div>`;
+    }
+    if (dish.sides) {
+      h += `<div class="opt-group"><div class="opt-head"><div class="opt-title">Accompagnement</div><span class="opt-opt">Substituable</span></div>
+        <div class="radio-opt selected" data-g="side" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>Pommes de terre maison</span><span class="opt-tag">Inclus</span></div></div>
+        <div class="radio-opt" data-g="side" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>Patates Petinos</span></div><span class="opt-price">+3,50 $</span></div>
+        <div class="radio-opt" data-g="side" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>Fruits frais</span></div><span class="opt-price">+1,00 $</span></div></div>`;
+    }
+    if (dish.bread) {
+      h += `<div class="opt-group"><div class="opt-head"><div class="opt-title">Choix de pain</div><span class="opt-req">Obligatoire</span></div>
+        <div class="radio-opt" data-g="bread" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>Pain blanc rôti</span></div></div>
+        <div class="radio-opt selected" data-g="bread" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>Pain brun rôti</span></div></div>
+        <div class="radio-opt" data-g="bread" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>Bagel</span></div><span class="opt-price">+1,00 $</span></div>
+        <div class="radio-opt" data-g="bread" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>Sans pain</span></div></div></div>`;
+    }
+    if (dish.drinks) {
+      h += `<div class="opt-group"><div class="opt-head"><div class="opt-title">Breuvage inclus</div><span class="opt-req">Obligatoire</span></div>
+        <div class="radio-opt selected" data-g="drink" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>Café noir</span></div></div>
+        <div class="radio-opt" data-g="drink" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>Thé noir</span></div></div>
+        <div class="radio-opt" data-g="drink" onclick="selRadio(this)"><div class="radio-label"><div class="radio-circle"></div><span>Latté Saveur Signature</span></div><span class="opt-price">+4,00 $</span></div></div>`;
+    }
+    h += `<div class="opt-group"><div class="opt-head"><div class="opt-title">Notes au cuisinier</div><span class="opt-opt">Optionnel</span></div><textarea class="notes-area" placeholder="Ex: Sauce à part, peu salée..."></textarea></div>`;
+    document.getElementById('dishBody').innerHTML = h;
+  }
+
+  function selRadio(el) {
+    const g = el.dataset.g;
+    document.querySelectorAll(`.radio-opt[data-g="${g}"]`).forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    updateDishTotal();
+  }
+  function setIng(btn) {
+    const row = btn.closest('.ing-row');
+    row.querySelectorAll('.ing-btn').forEach(b => { b.classList.remove('active'); b.classList.remove('removed'); });
+    if (btn.textContent === 'Retirer') btn.classList.add('removed'); else btn.classList.add('active');
+  }
+  function eggPlus(btn) {
+    const row = btn.closest('.egg-row');
+    const max = parseInt(row.dataset.max);
+    const span = row.querySelector('.egg-count');
+    let v = parseInt(span.textContent);
+    if (v < max) { v++; span.textContent = v; row.classList.add('active'); }
+    row.querySelector('.egg-btn:first-of-type').classList.remove('dis');
+    if (v >= max) btn.classList.add('dis');
+    updateDishTotal();
+  }
+  function eggMinus(btn) {
+    const row = btn.closest('.egg-row');
+    const span = row.querySelector('.egg-count');
+    let v = parseInt(span.textContent);
+    if (v > 0) { v--; span.textContent = v; if(v===0) row.classList.remove('active'); }
+    row.querySelector('.egg-btn:last-of-type').classList.remove('dis');
+    if (v <= 0) btn.classList.add('dis');
+    updateDishTotal();
+  }
+  function sauceToggle(btn, mode) {
+    const row = btn.closest('.sauce-row');
+    row.querySelectorAll('.sauce-toggle').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    row.classList.toggle('sans', mode === 'sans');
+  }
+  function sauceAdd(btn) {
+    const row = btn.closest('.sauce-row');
+    row.classList.add('selected');
+    const c = btn.parentElement;
+    const p = c.querySelector('.sauce-price');
+    c.innerHTML = (p?`<span class="sauce-price">${p.textContent}</span>`:'') + `<div class="extra-qty"><button onclick="sauceQty(this,-1)">\u2212</button><span>1</span><button onclick="sauceQty(this,1)">+</button></div>`;
+    updateDishTotal();
+  }
+  function sauceQty(btn, d) {
+    const span = d>0 ? btn.previousElementSibling : btn.nextElementSibling;
+    let v = parseInt(span.textContent) + d;
+    if (v < 1) {
+      const row = btn.closest('.sauce-row'); row.classList.remove('selected');
+      const c = btn.parentElement.parentElement;
+      const p = c.querySelector('.sauce-price');
+      c.innerHTML = (p?`<span class="sauce-price">${p.textContent}</span>`:'') + `<button class="sauce-add" onclick="sauceAdd(this)">+</button>`;
+    } else span.textContent = v;
+    updateDishTotal();
+  }
+  function extraAdd(btn) {
+    const row = btn.closest('.extra-row');
+    row.classList.add('selected');
+    const c = btn.parentElement;
+    const p = c.querySelector('.extra-price').textContent;
+    c.innerHTML = `<span class="extra-price">${p}</span><div class="extra-qty"><button onclick="extraQty(this,-1)">\u2212</button><span>1</span><button onclick="extraQty(this,1)">+</button></div>`;
+    updateDishTotal();
+  }
+  function extraQty(btn, d) {
+    const span = d>0 ? btn.previousElementSibling : btn.nextElementSibling;
+    let v = parseInt(span.textContent) + d;
+    if (v < 1) {
+      const row = btn.closest('.extra-row'); row.classList.remove('selected');
+      const c = btn.parentElement.parentElement;
+      const p = c.querySelector('.extra-price').textContent;
+      c.innerHTML = `<span class="extra-price">${p}</span><button class="extra-add" onclick="extraAdd(this)">+</button>`;
+    } else span.textContent = v;
+    updateDishTotal();
+  }
+  function changeDishQty(d) {
+    dishQty = Math.max(1, dishQty + d);
+    document.getElementById('dishQty').textContent = dishQty;
+    updateDishTotal();
+  }
+  function calcDishPrice() {
+    let total = currentDish.price;
+    // 2 œufs
+    const eggCount = document.querySelector('.radio-opt[data-g="eggcount"].selected');
+    if (eggCount && eggCount.querySelector('span').textContent === '2 œufs') total += 1;
+    // Cuisson option (blancs d'œufs)
+    document.querySelectorAll('.radio-opt.selected .opt-price').forEach(p => {
+      total += parseFloat(p.textContent.replace('+','').replace('$','').replace(',','.').trim()) || 0;
+    });
+    // Œufs extra
+    document.querySelectorAll('.egg-row.active').forEach(r => {
+      total += parseInt(r.querySelector('.egg-count').textContent) * parseFloat(r.dataset.price);
+    });
+    // Extras
+    document.querySelectorAll('.extra-row.selected').forEach(r => {
+      const q = r.querySelector('.extra-qty span') ? parseInt(r.querySelector('.extra-qty span').textContent) : 1;
+      total += parseFloat(r.dataset.price) * q;
+    });
+    // Sauces premium
+    document.querySelectorAll('.sauce-row.selected').forEach(r => {
+      const p = r.querySelector('.sauce-price');
+      if (p) {
+        const q = r.querySelector('.extra-qty span') ? parseInt(r.querySelector('.extra-qty span').textContent) : 1;
+        total += (parseFloat(p.textContent.replace('+','').replace('$','').replace(',','.').trim()) || 0) * q;
+      }
+    });
+    return total;
+  }
+  function updateDishTotal() {
+    if (!currentDish) return;
+    const total = calcDishPrice() * dishQty;
+    document.getElementById('dishTotal').textContent = total.toFixed(2).replace('.',',') + ' $';
+  }
+  function closeDish() { document.getElementById('dishOverlay').classList.remove('active'); }
+
+  function addDishToCart() {
+    // Collecter les modifications
+    const mods = [];
+    document.querySelectorAll('.ing-row').forEach(r => {
+      const removed = r.querySelector('.ing-btn.removed');
+      const active = r.querySelector('.ing-btn.active');
+      if (removed) mods.push('Sans ' + r.dataset.ing.toLowerCase());
+      else if (active && active.textContent !== 'Normal') mods.push(active.textContent + ' ' + r.dataset.ing.toLowerCase());
+    });
+    document.querySelectorAll('.egg-row.active').forEach(r => {
+      const c = parseInt(r.querySelector('.egg-count').textContent);
+      if (c>0) mods.push('+' + c + ' œuf' + (c>1?'s':'') + ' extra');
+    });
+    document.querySelectorAll('.extra-row.selected').forEach(r => {
+      const q = r.querySelector('.extra-qty span') ? parseInt(r.querySelector('.extra-qty span').textContent) : 1;
+      mods.push((q>1?q+'x ':'+ ') + r.querySelector('.extra-name').textContent);
+    });
+    document.querySelectorAll('.sauce-row.selected').forEach(r => mods.push('+ ' + r.dataset.name));
+    document.querySelectorAll('.sauce-row.sans').forEach(r => mods.push('Sans ' + r.dataset.name.toLowerCase()));
+    const cookingSel = document.querySelector('.radio-opt[data-g="cooking"].selected .radio-label span');
+    if (cookingSel) mods.unshift(cookingSel.textContent);
+
+    cart.push({ name: currentDish.name, price: calcDishPrice(), qty: dishQty, mods: mods });
+    closeDish();
+    renderCart();
+    showToast(currentDish.name + ' ajouté à la commande');
+  }
+
+  // ===== PANIER =====
+  function renderCart() {
+    const c = document.getElementById('cartItems');
+    if (cart.length === 0) {
+      c.innerHTML = '<div style="text-align:center; padding:50px 16px; color:var(--petinos-gray); font-size:13px;">Votre commande est vide.<br>Touchez un plat pour commencer.</div>';
+    } else {
+      c.innerHTML = cart.map((item, i) => `
+        <div class="cart-line">
+          <div class="cart-line-header"><div class="cart-line-name">${item.name}</div><div class="cart-line-price">${(item.price*item.qty).toFixed(2).replace('.',',')} $</div></div>
+          ${item.mods.length ? `<div class="cart-line-options">${item.mods.join(' · ')}</div>` : ''}
+          <div class="cart-line-controls"><div class="qty-mini"><button onclick="cartQty(${i},-1)">\u2212</button><span>${item.qty}</span><button onclick="cartQty(${i},1)">+</button></div><button class="remove-btn" onclick="cartRemove(${i})">Retirer</button></div>
+        </div>`).join('');
+    }
+    const subtotal = cart.reduce((s,i) => s + i.price*i.qty, 0);
+    const taxes = subtotal * 0.14975;
+    document.getElementById('subtotal').textContent = subtotal.toFixed(2).replace('.',',') + ' $';
+    document.getElementById('taxes').textContent = taxes.toFixed(2).replace('.',',') + ' $';
+    document.getElementById('total').textContent = (subtotal+taxes).toFixed(2).replace('.',',') + ' $';
+  }
+  function cartQty(i, d) { cart[i].qty = Math.max(1, cart[i].qty + d); renderCart(); }
+  function cartRemove(i) { cart.splice(i,1); renderCart(); }
+  function clearCart() { cart = []; renderCart(); }
+  function submitOrder() {
+    if (cart.length === 0) { showToast("Ajoutez des plats avant d'envoyer"); return; }
+    showToast('Commande envoyée en cuisine! Temps estimé : 15 min');
+    cart = []; renderCart();
+  }
+
+  // ===== APPELER SERVEUR =====
+  function openServer() { document.getElementById('serverOverlay').classList.add('active'); }
+  function closeServer() { document.getElementById('serverOverlay').classList.remove('active'); }
+  function selReason(el) { document.querySelectorAll('.reason').forEach(r => r.classList.remove('selected')); el.classList.add('selected'); }
+  function callServer() {
+    closeServer();
+    const sel = document.querySelector('.reason.selected');
+    const titleEl = sel ? sel.querySelector('.reason-title') : null;
+    const reason = titleEl ? titleEl.textContent.trim() : 'Autre besoin';
+    showToast('Serveur notifié : ' + reason + '. Il arrive!');
+  }
+
+  // ===== TOAST =====
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastText').textContent = msg;
+    t.classList.remove('hidden');
+    setTimeout(() => t.classList.add('hidden'), 3500);
+  }
+
+  // ===== ÉCRAN D'ACCUEIL =====
+  function enterMenu() {
+    document.getElementById('ipadWelcome').classList.add('hidden');
+  }
+  function enterMenuCategory(catId) {
+    enterMenu();
+    const catEl = document.querySelector(`.cat-item[data-cat="${catId}"]`);
+    if (catEl) { selectCategory(catId, catEl); }
+  }
+  function welcomeServer() {
+    openServer();
+  }
+  function backToWelcome() {
+    document.getElementById('ipadWelcome').classList.remove('hidden');
+  }
+
+  // Copier le logo du header vers l'accueil
+  (function() {
+    const headerLogo = document.querySelector('.header-logo img');
+    const welcomeLogo = document.getElementById('welcomeLogo');
+    if (headerLogo && welcomeLogo) welcomeLogo.src = headerLogo.src;
+  })();
+
+  // ===== INIT =====
+  renderSidebar();
+  renderMain('benedictine');
+  renderCart();
+
+</script>
+</body>
+</html>
